@@ -1,0 +1,236 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style With Shubh</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f3f3f3;
+}
+
+header{
+background:#131921;
+color:white;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.search-box{
+padding:10px;
+width:300px;
+max-width:100%;
+border:none;
+border-radius:4px;
+}
+
+.categories{
+background:white;
+padding:15px;
+display:flex;
+gap:10px;
+overflow-x:auto;
+}
+
+.categories button{
+padding:10px 15px;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.hero{
+background:white;
+padding:40px;
+text-align:center;
+}
+
+.hero h1{
+margin-bottom:10px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.card h3{
+margin:10px 0;
+font-size:16px;
+}
+
+.card p{
+font-size:14px;
+color:#555;
+}
+
+.buy{
+display:inline-block;
+margin-top:10px;
+background:#ffd814;
+padding:10px 15px;
+text-decoration:none;
+color:black;
+font-weight:bold;
+border-radius:5px;
+}
+
+footer{
+background:#131921;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Style With Shubh</div>
+
+<input
+type="text"
+class="search-box"
+id="searchInput"
+placeholder="Search products..."
+onkeyup="searchProducts()">
+</header>
+
+<div class="categories">
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('Sneakers')">Sneakers</button>
+<button onclick="filterProducts('Watches')">Watches</button>
+<button onclick="filterProducts('Shirts')">Shirts</button>
+<button onclick="filterProducts('Sunglasses')">Sunglasses</button>
+</div>
+
+<section class="hero">
+<h1>Top Fashion Deals</h1>
+<p>Curated affiliate products from Style With Shubh</p>
+</section>
+
+<div class="products" id="productGrid">
+<!-- Products will appear here -->
+</div>
+
+<footer>
+© 2026 Style With Shubh
+</footer>
+
+<script>
+
+const products = [];
+
+// Generates 100 placeholders
+for(let i=1;i<=100;i++){
+
+let category="Sneakers";
+
+if(i>25 && i<=50) category="Watches";
+if(i>50 && i<=75) category="Shirts";
+if(i>75) category="Sunglasses";
+
+products.push({
+name: category + " Product " + i,
+category: category,
+image: "https://via.placeholder.com/300x300?text=Product+"+i,
+link: "#"
+});
+
+}
+
+function displayProducts(items){
+
+const grid=document.getElementById("productGrid");
+
+grid.innerHTML="";
+
+items.forEach(product=>{
+
+grid.innerHTML += `
+<div class="card" data-category="${product.category}">
+<img src="${product.image}" alt="">
+<h3>${product.name}</h3>
+<p>${product.category}</p>
+<a class="buy" href="${product.link}" target="_blank">
+Buy Now
+</a>
+</div>
+`;
+
+});
+
+}
+
+function searchProducts(){
+
+const term=document
+.getElementById("searchInput")
+.value
+.toLowerCase();
+
+const filtered=products.filter(p=>
+p.name.toLowerCase().includes(term)
+);
+
+displayProducts(filtered);
+
+}
+
+function filterProducts(category){
+
+if(category==="all"){
+displayProducts(products);
+return;
+}
+
+const filtered=
+products.filter(p=>p.category===category);
+
+displayProducts(filtered);
+
+}
+
+displayProducts(products);
+
+</script>
+
+</body>
+</html>
+```
